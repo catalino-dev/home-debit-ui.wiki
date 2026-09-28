@@ -1,4 +1,4 @@
-# Exercise Results
+# Week 1 Exercise
 
 Screenshots of what [Week 1: Customer Registration (US-01)](Week-1-Customer-Registration)
 and [Week 1: Customer Model and Navigation (US-02)](Week-1-Customer-Model-and-Navigation)
