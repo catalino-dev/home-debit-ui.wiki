@@ -1,0 +1,74 @@
+# Home Debit Wiki
+
+**Home Debit** is a two-part project: a Flutter customer-registration app
+(`home-debit-ui`) backed by a Spring Boot + PostgreSQL API (`home-debit`). A
+customer registers through the Flutter form, the backend validates and
+persists the record, and the Flutter profile screen displays exactly what
+the backend returned.
+
+This wiki is generated from the project's OKF documentation bundle and is
+organized so a new contributor can go from "what is this" to "how do I run
+and change it" without reading the source first.
+
+> **Source status:** the application code and this documentation currently
+> live on two open pull requests — [PR #1](https://github.com/catalino-dev/home-debit-ui/pull/1)
+> (app code) and [PR #2](https://github.com/catalino-dev/home-debit-ui/pull/2)
+> (docs). Source links on this wiki point to commit
+> [`c78ef52`](https://github.com/catalino-dev/home-debit-ui/commit/c78ef52)
+> on the `feature/customer-registration-backend-integration` branch; once
+> PR #1 merges, re-point them at `main`.
+
+## Start here
+
+| If you want to... | Go to |
+|---|---|
+| Run the app and backend locally | [Local Development](Local-Development) |
+| See what's already verified, and how | [Testing and Verification](Testing-and-Verification) |
+| See screenshots of the app actually working | [Exercise Results](Exercise-Results) |
+| Learn the Flutter concepts this app teaches | [Week 1: Overview](Week-1-Overview) |
+| Understand the Flutter app's structure | [Frontend Architecture](Frontend-Architecture) |
+| Understand the backend API and database | [Backend: Overview](Backend-Overview) |
+
+## Project map
+
+```
+home-debit-ui/   Flutter app (Dart) — registration & profile screens
+home-debit/      Spring Boot API (Java 25) + PostgreSQL — customer persistence
+```
+
+They are sibling folders, normally opened together, and talk to each other
+over HTTP: the Flutter app calls `POST /api/customers` to register, and
+`GET /api/customers/{id}` to fetch a profile.
+
+## Current status
+
+* ✅ Registration is fully wired end-to-end: Flutter → Spring Boot →
+  PostgreSQL, with the persisted record (including its generated ID) flowing
+  back to the profile screen.
+* ✅ Duplicate email, backend validation, and network failures are all shown
+  to the user on the registration form rather than failing silently.
+* ✅ Flutter Web is the verified running target.
+* ⚠️ Android APK builds currently fail during Gradle configuration — see
+  [Local Development § Known limitation](Local-Development#known-android-build-limitation).
+
+## Wiki structure
+
+* **[Local Development](Local-Development)** — prerequisites, run/stop
+  commands, ports, and how to verify a change
+* **[Testing and Verification](Testing-and-Verification)** — automated test
+  results, test scenarios, and the live smoke-test procedure
+* **[Exercise Results](Exercise-Results)** — screenshots of every acceptance
+  scenario running against the live app
+* **Week 1 exercises** — the Flutter training content this app was built to
+  teach
+  * [Week 1: Overview](Week-1-Overview)
+  * [Flutter Project and Widget Basics](Week-1-Flutter-Project-and-Widget-Basics)
+  * [Customer Registration (US-01)](Week-1-Customer-Registration)
+  * [Customer Model and Navigation (US-02)](Week-1-Customer-Model-and-Navigation)
+* **Frontend**
+  * [Frontend Architecture](Frontend-Architecture)
+* **Backend**
+  * [Backend: Overview](Backend-Overview)
+  * [Backend: Customer API](Backend-Customer-API)
+  * [Backend: Data and Persistence](Backend-Data-and-Persistence)
+  * [Backend: Configuration](Backend-Configuration)

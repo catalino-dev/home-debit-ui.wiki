@@ -1,0 +1,93 @@
+# Backend: Customer API
+
+## Base path
+
+`/api/customers`
+
+No authentication mechanism is configured in the current service source.
+Requests and responses use JSON where a body is present.
+
+## Endpoints
+
+| Method | Path | Success | Purpose |
+|---|---|---|---|
+| `POST` | `/api/customers` | `201 Created` | Validate and persist a customer; returns its response including generated ID. |
+| `GET` | `/api/customers/{id}` | `200 OK` | Return the customer with the supplied numeric ID. |
+
+## Register customer
+
+### Request
+
+```http
+POST /api/customers
+Content-Type: application/json
+```
+
+```json
+{
+  "fullName": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "mobileNumber": "09171234567"
+}
+```
+
+All fields are required. `email` must be a valid email according to Jakarta
+Validation. `mobileNumber` must contain 7–15 digits.
+
+### Response
+
+Successful registration returns `201 Created` with a JSON object:
+
+```json
+{
+  "id": 1,
+  "fullName": "Jane Doe",
+  "email": "jane.doe@example.com",
+  "mobileNumber": "09171234567"
+}
+```
+
+### Failure cases
+
+| Status | Condition |
+|---|---|
+| `400 Bad Request` | Request fields fail `@NotBlank`, `@Email`, or `@Pattern` validation, or the request body cannot be parsed. |
+| `409 Conflict` | A customer with the same email already exists. |
+
+## Get customer profile
+
+### Request
+
+```http
+GET /api/customers/1
+```
+
+### Success
+
+`200 OK` returns the same response shape as registration.
+
+### Failure case
+
+`404 Not Found` is returned when the requested ID does not exist.
+
+## Persistence and caller boundary
+
+The API writes through the JPA repository to PostgreSQL. The Flutter app
+calls `POST /api/customers` to persist registration. Local browser origins
+on `localhost` and `127.0.0.1` are permitted by configurable CORS patterns;
+see [Backend: Configuration](Backend-Configuration).
+
+Automated API/persistence and CORS coverage, together with the live
+UI-to-database check, is documented in
+[Testing and Verification](Testing-and-Verification).
+
+## Source paths
+
+* `home-debit/src/main/java/ph/hcph/homedebit/customer/CustomerController.java`
+* `home-debit/src/main/java/ph/hcph/homedebit/customer/CustomerRegistrationRequest.java`
+* `home-debit/src/main/java/ph/hcph/homedebit/customer/CustomerService.java`
+
+## See also
+
+* [Backend: Data and Persistence](Backend-Data-and-Persistence)
+* [Backend: Overview](Backend-Overview)
