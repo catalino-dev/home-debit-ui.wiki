@@ -12,6 +12,7 @@ _[Home](Home)_
   * [Customer Model and Navigation (US-02)](Week-1-Customer-Model-and-Navigation)
 * **Frontend**
   * [Frontend Architecture](Frontend-Architecture)
+  * [Component Standards](Frontend-Component-Standards)
 * **Backend**
   * [Overview](Backend-Overview)
   * [Customer API](Backend-Customer-API)

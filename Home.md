@@ -27,6 +27,7 @@ and change it" without reading the source first.
 | See screenshots of the app actually working | [Exercise Results](Exercise-Results) |
 | Learn the Flutter concepts this app teaches | [Week 1: Overview](Week-1-Overview) |
 | Understand the Flutter app's structure | [Frontend Architecture](Frontend-Architecture) |
+| Build a new widget/screen/service the standard way | [Frontend Component Standards](Frontend-Component-Standards) |
 | Understand the backend API and database | [Backend: Overview](Backend-Overview) |
 
 ## Project map
@@ -67,6 +68,8 @@ over HTTP: the Flutter app calls `POST /api/customers` to register, and
   * [Customer Model and Navigation (US-02)](Week-1-Customer-Model-and-Navigation)
 * **Frontend**
   * [Frontend Architecture](Frontend-Architecture)
+  * [Frontend Component Standards](Frontend-Component-Standards) — design
+    patterns and coding standards aligned with self-care-mobile
 * **Backend**
   * [Backend: Overview](Backend-Overview)
   * [Backend: Customer API](Backend-Customer-API)

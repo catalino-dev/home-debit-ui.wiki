@@ -1,7 +1,8 @@
 # Frontend Architecture
 
 Maps the Flutter app's entry point, screens, reusable widgets, model, theme,
-and service responsibilities.
+and service responsibilities. For the rules to follow when **adding** new
+components, see [Frontend Component Standards](Frontend-Component-Standards).
 
 ## Component map
 
@@ -17,6 +18,23 @@ and service responsibilities.
 | Tests | `test/` | Mocked HTTP service and widget checks for validation, response mapping, errors, and profile navigation. |
 
 ## Runtime flow
+
+```mermaid
+flowchart LR
+    subgraph Flutter["home-debit-ui (Flutter web)"]
+        M[main.dart<br/>MyApp] --> R[RegistrationScreen<br/>StatefulWidget]
+        R -->|valid submit| S[CustomerService]
+        R -->|"success (Customer with id)"| P[ProfileScreen<br/>StatelessWidget]
+        W[["App* widgets<br/>AppTextField · AppPrimaryButton · AppCard"]] -.-> R
+        W -.-> P
+        T[["lib/theme tokens<br/>AppColors · AppSpacing · AppTextStyles"]] -.-> W
+    end
+    subgraph Backend["home-debit (Spring Boot, :8080)"]
+        C[CustomerController] --> V[CustomerService] --> DB[(PostgreSQL<br/>customer)]
+    end
+    S -->|"POST /api/customers"| C
+    C -->|"201 + persisted JSON / 409 / 400"| S
+```
 
 1. `main()` mounts `MyApp`.
 2. `MaterialApp.home` displays `RegistrationScreen`.
