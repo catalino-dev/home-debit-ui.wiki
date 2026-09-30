@@ -17,6 +17,6 @@ actual code that implements it in this repository.
 
 ## What "done" looks like
 
-The [Exercise Results](Exercise-Results) page has screenshots of every
+The [Week 1 Exercise](Week-1-Exercise) page has screenshots of every
 acceptance-criteria scenario running against the live app, plus the exact
 backend responses that prove registrations are actually persisted.

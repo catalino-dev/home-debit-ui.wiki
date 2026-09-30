@@ -39,7 +39,7 @@ context locates the Navigator used by `Navigator.pop`.
   argument.
 * The profile's Back action returns to registration.
 
-See [Exercise Results](Exercise-Results) for screenshots proving these
+See [Week 1 Exercise](Week-1-Exercise) for screenshots proving these
 checks against the live backend, including a direct database lookup
 confirming the displayed data matches what was persisted.
 

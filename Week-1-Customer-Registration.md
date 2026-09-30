@@ -55,7 +55,7 @@ remains available for correction or retry.
 Run `flutter test` from `home-debit-ui` to exercise the HTTP contract,
 normal flow, validation, and API failure cases. See
 [Testing and Verification](Testing-and-Verification) for the recorded
-results and detailed scenarios, and [Exercise Results](Exercise-Results) for
+results and detailed scenarios, and [Week 1 Exercise](Week-1-Exercise) for
 screenshots of these scenarios running.
 
 ## Source code

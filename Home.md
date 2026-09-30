@@ -24,7 +24,7 @@ and change it" without reading the source first.
 |---|---|
 | Run the app and backend locally | [Local Development](Local-Development) |
 | See what's already verified, and how | [Testing and Verification](Testing-and-Verification) |
-| See screenshots of the app actually working | [Exercise Results](Exercise-Results) |
+| See screenshots of the app actually working | [Week 1 Exercise](Week-1-Exercise) |
 | Learn the Flutter concepts this app teaches | [Week 1: Overview](Week-1-Overview) |
 | Understand the Flutter app's structure | [Frontend Architecture](Frontend-Architecture) |
 | Build a new widget/screen/service the standard way | [Frontend Component Standards](Frontend-Component-Standards) |
@@ -58,7 +58,7 @@ over HTTP: the Flutter app calls `POST /api/customers` to register, and
   commands, ports, and how to verify a change
 * **[Testing and Verification](Testing-and-Verification)** — automated test
   results, test scenarios, and the live smoke-test procedure
-* **[Exercise Results](Exercise-Results)** — screenshots of every acceptance
+* **[Week 1 Exercise](Week-1-Exercise)** — screenshots of every acceptance
   scenario running against the live app
 * **Week 1 exercises** — the Flutter training content this app was built to
   teach

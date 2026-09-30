@@ -4,7 +4,7 @@ _[Home](Home)_
 * **Getting started**
   * [Local Development](Local-Development)
   * [Testing and Verification](Testing-and-Verification)
-  * [Exercise Results](Exercise-Results)
+  * [Week 1 Exercise](Week-1-Exercise)
 * **Week 1 exercises**
   * [Overview](Week-1-Overview)
   * [Flutter Project and Widget Basics](Week-1-Flutter-Project-and-Widget-Basics)

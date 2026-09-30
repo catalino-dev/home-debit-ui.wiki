@@ -79,7 +79,7 @@ on port `5432`.
 
 The smoke-test customer used synthetic example data and remains in the local
 development database until that record or database volume is removed. See
-screenshots of this exact flow on the [Exercise Results](Exercise-Results)
+screenshots of this exact flow on the [Week 1 Exercise](Week-1-Exercise)
 page.
 
 ## Known platform build limitation
@@ -93,4 +93,4 @@ Android APK output is not.
 
 * [Backend: Customer API](Backend-Customer-API)
 * [Local Development](Local-Development)
-* [Exercise Results](Exercise-Results)
+* [Week 1 Exercise](Week-1-Exercise)
