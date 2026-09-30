@@ -29,6 +29,7 @@ and change it" without reading the source first.
 | Understand the Flutter app's structure | [Frontend Architecture](Frontend-Architecture) |
 | Build a new widget/screen/service the standard way | [Frontend Component Standards](Frontend-Component-Standards) |
 | Understand the backend API and database | [Backend: Overview](Backend-Overview) |
+| Something is broken and you're not sure why | [Troubleshooting](Troubleshooting) |
 
 ## Project map
 
@@ -60,6 +61,8 @@ over HTTP: the Flutter app calls `POST /api/customers` to register, and
   results, test scenarios, and the live smoke-test procedure
 * **[Week 1 Exercise](Week-1-Exercise)** — screenshots of every acceptance
   scenario running against the live app
+* **[Troubleshooting](Troubleshooting)** — already-diagnosed issues and
+  their fixes/workarounds
 * **Week 1 exercises** — the Flutter training content this app was built to
   teach
   * [Week 1: Overview](Week-1-Overview)

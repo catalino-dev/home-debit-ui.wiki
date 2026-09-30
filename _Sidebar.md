@@ -5,6 +5,7 @@ _[Home](Home)_
   * [Local Development](Local-Development)
   * [Testing and Verification](Testing-and-Verification)
   * [Week 1 Exercise](Week-1-Exercise)
+  * [Troubleshooting](Troubleshooting)
 * **Week 1 exercises**
   * [Overview](Week-1-Overview)
   * [Flutter Project and Widget Basics](Week-1-Flutter-Project-and-Widget-Basics)
