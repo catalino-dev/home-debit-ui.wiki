@@ -5,7 +5,9 @@
 customer registers through the Flutter form (with an optional nickname), the
 backend validates and persists the record, the Flutter profile screen
 displays exactly what the backend returned, and the customer can edit their
-profile (Week 2).
+profile (Week 2). Since Week 3 the profile is loaded asynchronously with
+loading/error/Retry states, and since Week 4 it is a BLoC-driven customer
+dashboard with a live account-status stream.
 
 This wiki is generated from the project's OKF documentation bundle and is
 organized so a new contributor can go from "what is this" to "how do I run
@@ -20,7 +22,16 @@ and change it" without reading the source first.
 > which Week 2 pages link to. Week 1 source links point to commit
 > [`c78ef52`](https://github.com/catalino-dev/home-debit-ui/commit/c78ef52)
 > on the `feature/customer-registration-backend-integration` branch; once
-> PR #1 merges, re-point them at `main`.
+> PR #1 merges, re-point them at `main`. Week 3 code is on
+> [`feature/week-3-async-profile-loading`](https://github.com/catalino-dev/home-debit-ui/tree/feature/week-3-async-profile-loading)
+> ([PR #5](https://github.com/catalino-dev/home-debit-ui/pull/5), commit
+> [`9989837`](https://github.com/catalino-dev/home-debit-ui/commit/9989837)) and
+> Week 4 code on
+> [`feature/week-4-dashboard-bloc`](https://github.com/catalino-dev/home-debit-ui/tree/feature/week-4-dashboard-bloc)
+> ([PR #6](https://github.com/catalino-dev/home-debit-ui/pull/6), commit
+> [`773183e`](https://github.com/catalino-dev/home-debit-ui/commit/773183e));
+> their docs are PRs [#7](https://github.com/catalino-dev/home-debit-ui/pull/7)
+> and [#8](https://github.com/catalino-dev/home-debit-ui/pull/8).
 
 ## Start here
 
@@ -28,8 +39,8 @@ and change it" without reading the source first.
 |---|---|
 | Run the app and backend locally | [Local Development](Local-Development) |
 | See what's already verified, and how | [Testing and Verification](Testing-and-Verification) |
-| See screenshots of the app actually working | [Week 1 Exercise](Week-1-Exercise) · [Week 2 Exercise](Week-2-Exercise) |
-| Learn the Flutter concepts this app teaches | [Week 1: Overview](Week-1-Overview) · [Week 2: Overview](Week-2-Overview) |
+| See screenshots of the app actually working | [Week 1 Exercise](Week-1-Exercise) · [Week 2 Exercise](Week-2-Exercise) · [Week 3 Exercise](Week-3-Exercise) · [Week 4 Exercise](Week-4-Exercise) |
+| Learn the Flutter concepts this app teaches | [Week 1: Overview](Week-1-Overview) · [Week 2: Overview](Week-2-Overview) · [Week 3: Overview](Week-3-Overview) · [Week 4: Overview](Week-4-Overview) |
 | Understand the Flutter app's structure | [Frontend Architecture](Frontend-Architecture) |
 | Build a new widget/screen/service the standard way | [Frontend Component Standards](Frontend-Component-Standards) |
 | Understand the backend API and database | [Backend: Overview](Backend-Overview) |
@@ -56,6 +67,10 @@ fetches a profile.
   to the user on the registration form rather than failing silently.
 * ✅ Week 2: optional nickname (`Not provided` fallback) and Edit Profile
   with Save (persisted via `PUT`) and Cancel (draft discarded).
+* ✅ Week 3: profile loaded asynchronously (`Future<Customer>`, fake service
+  with delay) with loading, user-friendly error, and Retry.
+* ✅ Week 4: BLoC customer dashboard (`flutter_bloc`) with a live
+  account-status `Stream` and `intl`-formatted sync time.
 * ✅ Flutter Web is the verified running target.
 * ⚠️ Android APK builds currently fail during Gradle configuration — see
   [Local Development § Known limitation](Local-Development#known-android-build-limitation).
@@ -67,7 +82,9 @@ fetches a profile.
 * **[Testing and Verification](Testing-and-Verification)** — automated test
   results, test scenarios, and the live smoke-test procedure
 * **[Week 1 Exercise](Week-1-Exercise)** /
-  **[Week 2 Exercise](Week-2-Exercise)** — screenshots of every acceptance
+  **[Week 2 Exercise](Week-2-Exercise)** /
+  **[Week 3 Exercise](Week-3-Exercise)** /
+  **[Week 4 Exercise](Week-4-Exercise)** — screenshots of every acceptance
   scenario running against the live app
 * **[Troubleshooting](Troubleshooting)** — already-diagnosed issues and
   their fixes/workarounds
@@ -81,6 +98,16 @@ fetches a profile.
   * [Week 2: Overview](Week-2-Overview)
   * [Optional Customer Information (US-03)](Week-2-Optional-Customer-Information)
   * [Edit Customer Profile (US-04)](Week-2-Edit-Customer-Profile)
+* **Week 3 exercises** — `Future`, `async`/`await`, error handling
+  * [Week 3: Overview](Week-3-Overview)
+  * [Load Customer Profile (US-05)](Week-3-Load-Customer-Profile)
+  * [Handle Profile Loading Errors (US-06)](Week-3-Handle-Profile-Loading-Errors)
+* **Week 4 exercises** — Streams, packages, workflow, BLoC
+  * [Week 4: Overview](Week-4-Overview)
+  * [Account Status Stream (US-07)](Week-4-Account-Status-Stream)
+  * [External Package (US-08)](Week-4-External-Package)
+  * [Development Workflow (US-09)](Week-4-Development-Workflow)
+  * [Customer Dashboard with BLoC (US-10)](Week-4-Customer-Dashboard-BLoC)
 * **Frontend**
   * [Frontend Architecture](Frontend-Architecture)
   * [Frontend Component Standards](Frontend-Component-Standards) — design
